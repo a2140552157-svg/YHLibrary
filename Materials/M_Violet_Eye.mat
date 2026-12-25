@@ -1,0 +1,122 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_Violet_Eye
+  m_Shader: {fileID: 4800000, guid: 243f76998712f8a4bbf642d296d0e2b6, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - IRIS_CAUSTIC
+  - IRIS_PARALLAX
+  - PROCEDURAL_LIMBUS
+  - RECEIVE_DIRECTIONAL_SHADOW
+  - SCLERA_SSS
+  - USE_EYE_HEIGHT_MAP
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseColorMap:
+        m_Texture: {fileID: 2800000, guid: 8af04822daad5f24a8d2edef0db8c7ff, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BaseColorMap_Outer:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _T_DetailNormal:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _T_Height:
+        m_Texture: {fileID: 2800000, guid: c55655bf89226cd4292825a22f1e1955, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _T_IrisSpecular:
+        m_Texture: {fileID: 2800000, guid: e40320909c83c3f43970d802c2ce7abe, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _T_Normal:
+        m_Texture: {fileID: 2800000, guid: da81937ffa5fbd44eb0901b9b4cd73e0, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _T_Normal_Outer:
+        m_Texture: {fileID: 2800000, guid: af780f7026c1a7d49999bd4b8e24c2c6, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _T_Rmom:
+        m_Texture: {fileID: 2800000, guid: d99f1891f2ff3d84bb1dc1d8462a7594, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _T_Rmom_Outer:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _CamOffsetY: 0
+    - _CatchlightStrength: 0.9
+    - _CausticContrast: 2.3
+    - _CausticIntensity: 0.95
+    - _CorneaIOR: 1.376
+    - _CorneaReflectStrength: 0.36
+    - _CutOffThreshold: 0.33
+    - _DetailNormalTiling: 1
+    - _DetailNormal_K: 0
+    - _DetailVisibleDistance: 5
+    - _EnvDiffuseStrength: 0.88
+    - _EyeScale: 4.35
+    - _EyeShadowFloor: 0.42
+    - _IrisBrightness: 1.18
+    - _IrisCaustic: 1
+    - _IrisGlowStrength: 0.42
+    - _IrisParallax: 1
+    - _LimbusDarken: 0.42
+    - _LimbusSmooth: 0.14
+    - _ProceduralLimbus: 1
+    - _PupilDarken: 0.78
+    - _PupilScale: 0.16
+    - _PupilSmooth: 0.1
+    - _ReceiveDirectionalShadow: 1
+    - _S_AO: 1
+    - _S_AO_Outer: 1
+    - _S_DetailNormal: 0.5
+    - _S_Height: 0.072
+    - _S_Metallic: 0
+    - _S_Metallic_Outer: 0.028
+    - _S_Normal: 0.85
+    - _S_Normal_Outer: 0.4
+    - _S_Opacity: 1
+    - _S_Opacity_Outer: 1
+    - _S_Roughness: 1
+    - _S_Roughness_Outer: 0.038
+    - _ScleraBrightness: 0.74
+    - _ScleraSSS: 1
+    - _ScleraSSSStrength: 0.55
+    - _SocketShadow: 0.32
+    - _UpperEyelidShadow: 0.52
+    - _UseHeightMap: 1
+    - _WrapLighting: 0.55
+    m_Colors:
+    - _BaseColorTint: {r: 1, g: 1, b: 1, a: 1}
+    - _BaseColorTint_Outer: {r: 1, g: 1, b: 1, a: 1}
+    - _IrisGlowColor: {r: 0.46, g: 0.76, b: 1, a: 1}
+    - _IrisTint: {r: 0.84, g: 0.98, b: 1.14, a: 1}
+    - _LimbusColor: {r: 0.28, g: 0.36, b: 0.52, a: 1}
+    - _ScleraTint: {r: 0.98, g: 0.95, b: 0.95, a: 1}
+    - _Test: {r: 1, g: 1, b: 1, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

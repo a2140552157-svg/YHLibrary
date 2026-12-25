@@ -1,0 +1,143 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_PRC_Skin 1
+  m_Shader: {fileID: 4800000, guid: 60e4c25ab60f6df4c844a551ab2aa0f0, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - DETAIL_NORMAL_K
+  - RECEIVE_DIRECTIONAL_SHADOW
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseColorMap:
+        m_Texture: {fileID: 2800000, guid: ff65f95c0856f844d85c4ce6f30127f5, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _T_BaseColor:
+        m_Texture: {fileID: 2800000, guid: aa33dba347967b4418b05fc070aabca1, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _T_Curvature:
+        m_Texture: {fileID: 2800000, guid: 2f05dcf6b4adb254ea54030941c7b3eb, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _T_DetailNormal:
+        m_Texture: {fileID: 2800000, guid: 1535d2c5545949542898dfaa0c52bf73, type: 3}
+        m_Scale: {x: 20, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _T_LUT_Diffuse:
+        m_Texture: {fileID: 8600000, guid: e242bacc2a42d7b459c5b599a21fdc28, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _T_LUT_Shadow:
+        m_Texture: {fileID: 2800000, guid: 179b3855b2ecfd14a80240a335548f9d, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _T_LUT_Trans:
+        m_Texture: {fileID: 8600000, guid: 0c07199a584c2d84dafb82a2504c6fde, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _T_Normal:
+        m_Texture: {fileID: 2800000, guid: 64bfe2c29f3b73c41aee5b004bbcf6ac, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _T_Rmo:
+        m_Texture: {fileID: 2800000, guid: 9b45a6879e8ffcf4e911109f7f4d0ddf, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _T_Rmom:
+        m_Texture: {fileID: 2800000, guid: 444e8dc673b4ac5478e355351ec12ba5, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _T_Thickness:
+        m_Texture: {fileID: 2800000, guid: 7d028781e6ec8f548a76456879eb4e45, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _T_TransmittanceColor:
+        m_Texture: {fileID: 2800000, guid: 1f9c427b9f5544e48a0bf353256f5883, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AOScale: 1
+    - _Compare: 8
+    - _CurvatureScale: 0.96
+    - _CutOffThreshold: 0.462
+    - _DetailNormalScale: 1
+    - _DetailNormalScale_K: 0.5
+    - _DetailNormalTiling: 10
+    - _DetailNormal_K: 1
+    - _DetailVisibleDistance: 4.5
+    - _DirectionalSpecularIntensity: 13
+    - _DirectionalSpecularIrradianceBias: -0.381
+    - _EnvDiffuseStrength: 1.25
+    - _EnvLodBias: 2.5
+    - _EnvSpecularStrength: 0.6
+    - _FuzzStrength: 0.34
+    - _Gloss: 0.645
+    - _Glossiness: 0.625
+    - _LowNormalLod: 6
+    - _LowNormalSmoothness: 0.72
+    - _MinThicknessNormalized: 0
+    - _NormalScale: 0.65
+    - _NormalScale_K: 0.7
+    - _OilLobeWeight: 0.16
+    - _Pass: 2
+    - _ReceiveDirectionalShadow: 1
+    - _RoughnessScale: 1.25
+    - _S_AO: 0.72
+    - _S_DetailNormal: 0.55
+    - _S_Metallic: 0
+    - _S_Normal: 1.2
+    - _S_Opacity: 1
+    - _S_Roughness: 0.82
+    - _ShadowSoftness: 0.5
+    - _SkinFairness: 0.4
+    - _SpecularReflectance: 0.028
+    - _SpecularScale: 2
+    - _StencilMask: 192
+    - _StencilWriteMask: 192
+    - _ThicknessScale: 0.2
+    - _TransmittanceDistortion: 0.35
+    - _TransmittanceEnvStrength: 0.15
+    - _TransmittanceMaskPower: 2.8
+    - _TransmittancePower: 5
+    - _TransmittanceStrength: 1.2
+    - _Transparency: 0
+    - _Wrap: 0.54
+    - _WrapR: 0
+    - _WrapRGB: 0
+    m_Colors:
+    - _BaseColorTint: {r: 1, g: 0.99, b: 0.98, a: 1}
+    - _CurvatureScaleBias: {r: 1.5, g: 0.15, b: 0, a: 0}
+    - _FuzzColor: {r: 1, g: 0.96, b: 0.93, a: 1}
+    - _Test: {r: 0.87, g: 0, b: 0, a: 0}
+    - _ThicknessScale: {r: 1, g: 0, b: 0, a: 0}
+    - _TransScaleBias: {r: 1, g: 0, b: 0, a: 0}
+    - _TransScaleBiasEnv: {r: 1, g: 0.08, b: 0, a: 0}
+    - _TransmittanceTint: {r: 0.92, g: 0.28, b: 0.14, a: 1}
+    - _Wrap: {r: 1.4, g: 0.5, b: 0.5, a: 0}
+    - _WrapLighting: {r: 0.27044016, g: 0.27044016, b: 0.27044016, a: 1}
+    - _WrapLightingRGB: {r: 0.26, g: 0.15, b: 0.11, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_Violet_Hair
+  m_Shader: {fileID: 4800000, guid: cd1251c1ced49c44ea6f426e63b9ca4f, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - HAIR_SELF_SHADOW
+  - RECEIVE_DIRECTIONAL_SHADOW
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseColorMap:
+        m_Texture: {fileID: 2800000, guid: c8a4e91b73d24f68a105b7e2f4c9d312, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _T_AO:
+        m_Texture: {fileID: 2800000, guid: 20ecd274a909c3744a1a8c2068b96ade, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _T_DetailNormal:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _T_Normal:
+        m_Texture: {fileID: 2800000, guid: 937675e40fcdbe54ba21b05f7de196ab, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _T_Rmom:
+        m_Texture: {fileID: 2800000, guid: 5e82c06ac22e2604fafadbee2974eb60, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _T_Shift:
+        m_Texture: {fileID: 2800000, guid: 922c49c62646e4e4abd85953d263601d, type: 3}
+        m_Scale: {x: 5, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AlphaCutoffShadow: 0.5
+    - _AlphaRemapMax: 1
+    - _AlphaRemapMin: 0
+    - _AlphaSoftness: 2.5
+    - _CutOffThreshold: 0.251
+    - _DetailNormalTiling: 1
+    - _DetailVisibleDistance: 5
+    - _HairSelfShadow: 1
+    - _LightScale: 0.85
+    - _LowNormalSmoothness: 0.6
+    - _ReceiveDirectionalShadow: 1
+    - _S_AO: 0.55
+    - _S_DetailNormal: 1
+    - _S_Metallic: 0
+    - _S_Normal: 4.24
+    - _S_Opacity: 1
+    - _S_Roughness: 0.42
+    - _ScatterPower: 3.5
+    - _ShadowLuminance: 25
+    - _SpecularFactor: 0
+    - _SpecularRGloss: 105
+    - _SpecularRShift: 0.08
+    - _SpecularTRTGloss: 30
+    - _SpecularTRTShift: -0.15
+    - _UseShadowThreshold: 1
+    - _WrapLighting: 0.1
+    m_Colors:
+    - _BaseColor: {r: 1, g: 0.94, b: 0.8, a: 1}
+    - _SpecularR_Tint: {r: 1, g: 0.96, b: 0.88, a: 1}
+    - _SpecularTRT_Tint: {r: 1, g: 0.86, b: 0.58, a: 1}
+    - _Test: {r: 0, g: 0, b: 0, a: 0}
+    - _UVMappingMask: {r: 1, g: 0, b: 0, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
