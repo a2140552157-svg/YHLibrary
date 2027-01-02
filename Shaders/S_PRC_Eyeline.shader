@@ -37,6 +37,12 @@ Shader "PRC/Eyeline"
         _WetSpecAlphaBoost ("Specular Alpha Weight", Range(0, 1)) = 0.55
         _WetHDRKnee ("HDR Soft Clamp Knee", Range(0.05, 1.5)) = 0.22
 
+        [Space(12)]
+        [Header(Tear Meniscus Highlight)]
+        _MeniscusGlintStrength ("Tear Meniscus Glint", Range(0, 4)) = 0.0
+        _MeniscusSharpness ("Meniscus Sharpness", Range(12, 256)) = 90.0
+        _MeniscusLightDir ("Meniscus Highlight Dir (WS)", Vector) = (0.28, 0.68, 0.68, 0)
+
         [Space(10)]
         _Test ("Test", Vector) = (1,1,1,1)
     }
@@ -151,6 +157,9 @@ Shader "PRC/Eyeline"
             float _WetEnvStrength;
             float _WetSpecAlphaBoost;
             float _WetHDRKnee;
+            float _MeniscusGlintStrength;
+            float _MeniscusSharpness;
+            float4 _MeniscusLightDir;
             float4 _Test;
 
             Varyings vert (Attributes IN)
@@ -267,6 +276,36 @@ Shader "PRC/Eyeline"
                 float3 skyReflect = WetSoftClampHDR(SampleSkyTexture(reflectDir, envMip, 0).rgb, _WetHDRKnee);
                 float3 specEnv = skyReflect * fresnel * _WetEnvStrength;
 
+                // Physically inspired curved Tear Meniscus specular ribbon (default 0 -> untouched on cornea/Violet!)
+                float3 meniscusSpec = 0;
+                [branch]
+                if (_MeniscusGlintStrength > 1e-4)
+                {
+                    float3 irradianceEnv = max(EvaluateLightProbe(N_geom), 0.0);
+                    float envScale = lerp(0.40, 1.25, saturate(Luminance_K(irradianceEnv) * 1.4));
+
+                    float3 L_sky1 = normalize(dot(_MeniscusLightDir.xyz, _MeniscusLightDir.xyz) > 1e-4
+                        ? _MeniscusLightDir.xyz
+                        : float3(0.28, 0.68, 0.68));
+                    float3 L_sky2 = normalize(float3(-L_sky1.x * 1.35, max(L_sky1.y * 1.05, 0.55), max(L_sky1.z * 0.78, 0.35)));
+
+                    float3 H1 = normalize(V + L_sky1);
+                    float3 H2 = normalize(V + L_sky2);
+                    float NoH1 = saturate(dot(N, H1));
+                    float NoH2 = saturate(dot(N, H2));
+
+                    // Organic micro-bead breakup along eyelid margin so the tear highlight shimmers like real liquid
+                    float bead = 0.72 + 0.28 * sin(IN.posWS.x * 420.0 + IN.posWS.z * 260.0) * cos(IN.posWS.y * 340.0 + IN.posWS.x * 180.0);
+
+                    float sharpExp = max(_MeniscusSharpness, 12.0);
+                    float core1 = pow(NoH1, sharpExp) * 1.55 + pow(NoH1, sharpExp * 0.16) * 0.24;
+                    float core2 = pow(NoH2, sharpExp * 0.75) * 0.90 + pow(NoH2, sharpExp * 0.14) * 0.15;
+                    float wetRim = pow(1.0 - NoV, 2.2) * saturate(N.y * 0.5 + 0.65) * 0.48;
+
+                    float glint = (core1 + core2 + wetRim) * bead * envScale * _MeniscusGlintStrength;
+                    meniscusSpec = float3(1.0, 0.985, 0.98) * min(glint, 4.5);
+                }
+
                 // Very subtle warm ambient tint only when _WetBaseOpacity > 0 (skip SH LightProbe entirely on cornea where _WetBaseOpacity == 0!)
                 float baseAlpha = saturate(_WetBaseOpacity * maskAlpha);
                 float3 baseTint = 0;
@@ -277,12 +316,13 @@ Shader "PRC/Eyeline"
                     baseTint = _BaseColor.rgb * maskTex.rgb * irradianceSH * baseAlpha;
                 }
 
-                float3 totalSpec = (specDirect + specEnv) * maskAlpha;
+                float3 totalSpec = (specDirect + specEnv + meniscusSpec) * maskAlpha;
                 float3 outRGB = baseTint + totalSpec;
 
-                // Premultiplied alpha: keeps iris/sclera crystal-clear while allowing bright catchlights to pop
+                // Premultiplied alpha: keeps iris/sclera crystal-clear while allowing bright catchlights & tearline glints to pop
                 float specOpacity = saturate(Luminance_K(totalSpec) * _WetSpecAlphaBoost);
-                float outAlpha = saturate(baseAlpha + fresnel * 0.12 * maskAlpha + specOpacity);
+                float fresnelAlpha = (_MeniscusGlintStrength > 1e-4) ? (fresnel * 0.025) : (fresnel * 0.12);
+                float outAlpha = saturate(baseAlpha + fresnelAlpha * maskAlpha + specOpacity);
 
                 return half4(outRGB, outAlpha);
             }

@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_Scarlet_Armor_03
+  m_Shader: {fileID: 4800000, guid: b22e2c99ac8c4ee40a6dec41cb84f7e5, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - RECEIVE_DIRECTIONAL_SHADOW
+  - _ALPHATEST_ON
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseColorMap:
+        m_Texture: {fileID: 2800000, guid: daedf88f9cf919c4da53416460e11624, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _T_MaskMap:
+        m_Texture: {fileID: 2800000, guid: 6240894a8480dd24293249ca245a0804, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _T_NormalMap:
+        m_Texture: {fileID: 2800000, guid: 843eb80b66827924e9a5179a5ffff0d1, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AOContrast: 1.95
+    - _AOStrength: 1.02
+    - _AlphaClipEnable: 1
+    - _AlphaCutoff: 0.45
+    - _AlphaCutoffEnable: 1
+    - _AlphaCutoffShadow: 0.45
+    - _Anisotropy: 0.48
+    - _ClipThreshold: 0.45
+    - _ClothEnvDiffuse: 1.06
+    - _ClothRoughMax: 0.88
+    - _ClothRoughMin: 0.2
+    - _ClothSheenRoughness: 0.48
+    - _ClothSheenStrength: 0.44
+    - _ClothSpecStrength: 0.95
+    - _ClothWrap: 0.16
+    - _DirectSpecStrength: 1.55
+    - _EdgePolishRough: 0.03
+    - _EdgePolishStrength: 1.32
+    - _EnvSkyStrength: 0.88
+    - _MetalF0Boost: 1.12
+    - _MetalRoughMax: 0.26
+    - _MetalRoughMin: 0.055
+    - _MetalSatBoost: 1.18
+    - _NormalStrength: 1.12
+    - _ReceiveDirectionalShadow: 1
+    - _ShadowFloor: 0.15
+    - _StudioBlend: 0.82
+    - _StudioContrast: 2.1
+    - _StudioIntensity: 1.65
+    - _StudioRotation: 0.65
+    m_Colors:
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _ClothSheenColor: {r: 0.9, g: 0.84, b: 1, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

@@ -19,8 +19,13 @@ namespace YHLibrary.Showcase
         [Tooltip("Play 模式下是否在左上角显示极简机位切换提示（按 H 可随时隐藏）。")]
         public bool showOnScreenHint = true;
 
+        [Tooltip("左上角提示框的整体缩放倍率（已自动适配 4K 分辨率，也可按喜好再微调）。")]
+        [Range(0.6f, 2.5f)]
+        public float hudScale = 1.25f;
+
         private GUIStyle _boxStyle;
         private GUIStyle _labelStyle;
+        private int _lastFontSize = -1;
 
         private void OnEnable()
         {
@@ -91,32 +96,39 @@ namespace YHLibrary.Showcase
             if (!Application.isPlaying || !showOnScreenHint || cameras == null || cameras.Length == 0)
                 return;
 
-            if (_boxStyle == null)
+            float dpiScale = Mathf.Max(1f, Screen.height / 1080f) * Mathf.Clamp(hudScale, 0.6f, 2.5f);
+            int fontSize = Mathf.RoundToInt(17f * dpiScale);
+
+            if (_boxStyle == null || _lastFontSize != fontSize)
             {
+                int padH = Mathf.RoundToInt(14f * dpiScale);
+                int padV = Mathf.RoundToInt(10f * dpiScale);
                 _boxStyle = new GUIStyle(GUI.skin.box)
                 {
                     alignment = TextAnchor.UpperLeft,
-                    padding = new RectOffset(10, 10, 8, 8)
+                    padding = new RectOffset(padH, padH, padV, padV)
                 };
-            }
 
-            if (_labelStyle == null)
-            {
                 _labelStyle = new GUIStyle(GUI.skin.label)
                 {
-                    fontSize = 13,
+                    fontSize = fontSize,
                     richText = true
                 };
                 _labelStyle.normal.textColor = Color.white;
+                _lastFontSize = fontSize;
             }
 
             string currentName = (activeIndex >= 0 && activeIndex < cameras.Length && cameras[activeIndex] != null)
                 ? cameras[activeIndex].name
                 : "无";
 
-            GUILayout.BeginArea(new Rect(14f, 14f, 360f, 92f), _boxStyle);
+            float margin = 20f * dpiScale;
+            float boxW = 500f * dpiScale;
+            float boxH = 88f * dpiScale;
+
+            GUILayout.BeginArea(new Rect(margin, margin, boxW, boxH), _boxStyle);
             GUILayout.Label($"<b>当前机位 [{activeIndex + 1}/{cameras.Length}]</b>：{currentName}", _labelStyle);
-            GUILayout.Label("按 <b>1~6</b> 或 <b>← / →</b> 切换特写机位  |  按 <b>H</b> 隐藏此提示", _labelStyle);
+            GUILayout.Label($"按 <b>1~{cameras.Length}</b> 或 <b>← / →</b> 切换特写机位  |  按 <b>H</b> 隐藏此提示", _labelStyle);
             GUILayout.EndArea();
         }
     }

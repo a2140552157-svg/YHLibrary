@@ -57,6 +57,7 @@ Shader "PRC/Skin_PISSS"
         _TransmittanceStrength ("Backlit Strength", Range(0, 10)) = 2.0
         _TransmittanceDistortion ("Backlit Distortion", Range(0, 1)) = 0.35
         _TransmittancePower ("Backlit Power", Range(0.5, 10)) = 2.0
+        _TransmittanceDiffuse ("Backlit Side Spread", Range(0, 1)) = 0.0
         _TransmittanceMaskPower ("Thinness Contrast", Range(0.5, 8)) = 2.0
         _TransmittanceEnvStrength ("Env Transmittance Strength", Range(0, 2)) = 1.0
 

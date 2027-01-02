@@ -1,8 +1,8 @@
+using System;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEditorInternal;
 using UnityEngine;
-using UnityEngine.Rendering;
 using UnityEngine.Rendering.HighDefinition;
 using UnityEngine.SceneManagement;
 using YHLibrary.Showcase;
@@ -10,11 +10,10 @@ using YHLibrary.Showcase;
 namespace YHLibrary.EditorTools
 {
     /// <summary>
-    /// Violet 角色特写相机工作台：
-    /// 基于场景中 Violet Evergarden 模型的实际 Transform 与精确五官/体表坐标，
-    /// 一键生成 6 个 HDRP 物理特写相机，并支持 Game 预览切换、Scene 视图同步、视角反向保存。
+    /// Violet（薇尔莉特）独立特写相机标签页：
+    /// 由 CharacterShowcaseCameraWorkbench 承载显示，保持薇尔莉特原有 6 个机位、坐标与相机组完全独立。
     /// </summary>
-    public class VioletCameraRigTool : EditorWindow
+    public class VioletCameraPanel
     {
         private const string RigRootName = "--- Violet Showcase Cameras ---";
         private const string DefaultCharacterName = "Violet Evergarden";
@@ -31,8 +30,8 @@ namespace YHLibrary.EditorTools
             public string displayLabel;
             public string description;
             public Vector3 targetLocal;
-            public float azimuthFromFrontDeg; // 0=+Z正前, +90=+X右侧, -90=-X左侧, ±180=-Z正后
-            public float pitchDeg;            // 正值俯拍(相机偏高), 负值仰拍(相机偏低)
+            public float azimuthFromFrontDeg;
+            public float pitchDeg;
             public float distance;
             public float focalLength;
             public float aperture;
@@ -43,44 +42,7 @@ namespace YHLibrary.EditorTools
         private bool _disableConflictingDisplay1Cameras = true;
         private Vector2 _scrollPos;
 
-        [MenuItem("Tools/YHLibrary/Violet 特写相机工作台")]
-        public static void OpenWindow()
-        {
-            VioletCameraRigTool window = GetWindow<VioletCameraRigTool>("Violet 特写相机");
-            window.minSize = new Vector2(440f, 500f);
-            window.AutoBindCharacterIfNeeded();
-            window.Show();
-        }
-
-        [MenuItem("Tools/YHLibrary/一键生成 6 个 Violet 特写相机")]
-        public static void QuickGenerateAndOpen()
-        {
-            VioletCameraRigTool window = GetWindow<VioletCameraRigTool>("Violet 特写相机");
-            window.minSize = new Vector2(440f, 540f);
-            window.AutoBindCharacterIfNeeded();
-            window.GenerateOrResetCameras(showDialog: false);
-            window.Show();
-        }
-
-        [MenuItem("Tools/YHLibrary/一键挂载 Scene & Game 辉光区分脚本")]
-        public static void QuickAttachBloomAdapter()
-        {
-            HDRPBloomViewAdapter adapter = EnsureBloomAdapterAttached();
-            if (adapter != null)
-            {
-                Selection.activeGameObject = adapter.gameObject;
-                EditorGUIUtility.PingObject(adapter.gameObject);
-                InternalEditorUtility.RepaintAllViews();
-                Debug.Log($"[VioletCameraRigTool] 已挂载 HDRPBloomViewAdapter 到「{adapter.gameObject.name}」，Scene 保持原版柔光，4K Game 自动补偿。");
-            }
-        }
-
-        private void OnEnable()
-        {
-            AutoBindCharacterIfNeeded();
-        }
-
-        private void AutoBindCharacterIfNeeded()
+        public void AutoBindCharacterIfNeeded()
         {
             if (_characterRoot != null)
                 return;
@@ -94,17 +56,14 @@ namespace YHLibrary.EditorTools
 
         private CameraPreset[] BuildPresets()
         {
-            // 坐标系基准（Violet Evergarden 本地空间）：
-            // +Z = 正脸朝向, +Y = 身高(脚底 0.00 ~ 发顶 2.465), +X = 角色右手/右耳侧, -X = 角色左手/左耳侧
-            // 物理传感器 36x24mm + Vertical GateFit，垂直取景高度 H = distance * 24 / focalLength
             bool useLeftEar = (_earSide == EarSide.LeftEarBacklit);
 
             Vector3 earTarget = useLeftEar
-                ? new Vector3(-0.098f, 2.248f, -0.132f) // 左耳：主光直照正面零遮挡、耳后下方无发髻阻挡
-                : new Vector3(+0.100f, 2.248f, -0.132f); // 右耳备选
+                ? new Vector3(-0.098f, 2.248f, -0.132f)
+                : new Vector3(+0.100f, 2.248f, -0.132f);
 
-            float earAzimuth = useLeftEar ? -116f : +114f; // 从后外侧往前看耳背，吃满次表面散射透光
-            float earPitch = useLeftEar ? -13f : -10f;     // 略微仰拍避开后侧编发与发髻
+            float earAzimuth = useLeftEar ? -116f : +114f;
+            float earPitch = useLeftEar ? -13f : -10f;
 
             return new[]
             {
@@ -124,7 +83,7 @@ namespace YHLibrary.EditorTools
                 {
                     objectName = "02_Cam_EyeCloseUp",
                     displayLabel = "2. 眼睛特写",
-                    description = "85mm 微距 | 0.335m 落入 8K 阴影级联 0，兼顾虹膜视差、泪线与睫毛投影",
+                    description = "85mm 微距 | 0.335m 落入高密度阴影级联，兼顾虹膜视差、泪线与睫毛投影",
                     targetLocal = new Vector3(0.036f, 2.257f, -0.015f),
                     azimuthFromFrontDeg = 22f,
                     pitchDeg = -4f,
@@ -162,7 +121,7 @@ namespace YHLibrary.EditorTools
                 {
                     objectName = "05_Cam_FullBody",
                     displayLabel = "5. 全身特写",
-                    description = "45mm 标准 | 5.20m 完整收纳头顶至靴底与花瓣，且全程位于 6m 阴影范围内",
+                    description = "45mm 标准 | 5.20m 完整收纳头顶至靴底与花瓣",
                     targetLocal = new Vector3(0.035f, 1.265f, -0.110f),
                     azimuthFromFrontDeg = 12f,
                     pitchDeg = -3f,
@@ -185,16 +144,15 @@ namespace YHLibrary.EditorTools
             };
         }
 
-        private void OnGUI()
+        public void DrawGUI(Action repaintCallback)
         {
-            EditorGUILayout.Space(6);
-            EditorGUILayout.LabelField("Violet 特写相机工作台", EditorStyles.boldLabel);
+            AutoBindCharacterIfNeeded();
+
             EditorGUILayout.HelpBox(
-                "所有相机均根据场景中角色当前的位置和朝向自动计算（HDRP 全画幅 36×24mm 物理相机 + High TAA + 0.01m 防近裁剪）。\n" +
+                "薇尔莉特独立机位页（存放于「--- Violet Showcase Cameras ---」）。\n" +
                 "不覆盖未保存的场景改动，支持 Ctrl+Z 撤销；微调满意后按 Ctrl+S 保存场景即可。",
                 MessageType.Info);
 
-            EditorGUILayout.Space(4);
             using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
             {
                 _characterRoot = (Transform)EditorGUILayout.ObjectField(
@@ -208,21 +166,21 @@ namespace YHLibrary.EditorTools
                     _earSide);
 
                 _disableConflictingDisplay1Cameras = EditorGUILayout.ToggleLeft(
-                    new GUIContent("生成时停用冲突的旧 Display 1 相机（避免重复渲染浪费性能）",
-                        "仅禁用场景中非 Violet 相机组的 Display 1 相机组件，不删除对象且可撤销"),
+                    new GUIContent("切换/生成时自动停用其他 Display 1 相机（避免重复渲染）",
+                        "仅临时禁用其他角色相机组件与切换器，不删除对象且可撤销"),
                     _disableConflictingDisplay1Cameras);
 
                 EditorGUILayout.Space(4);
                 using (new EditorGUILayout.HorizontalScope())
                 {
                     GUI.backgroundColor = new Color(0.45f, 0.78f, 1.0f);
-                    if (GUILayout.Button("一键生成 / 重置 6 个特写相机", GUILayout.Height(32f)))
+                    if (GUILayout.Button("一键生成 / 重置 6 个 Violet 特写相机", GUILayout.Height(30f)))
                     {
-                        GenerateOrResetCameras(showDialog: false);
+                        GenerateOrResetCameras(showDialog: false, repaintCallback);
                     }
                     GUI.backgroundColor = Color.white;
 
-                    if (GUILayout.Button("重新查找角色", GUILayout.Width(100f), GUILayout.Height(32f)))
+                    if (GUILayout.Button("重新查找角色", GUILayout.Width(100f), GUILayout.Height(30f)))
                     {
                         _characterRoot = null;
                         AutoBindCharacterIfNeeded();
@@ -230,17 +188,17 @@ namespace YHLibrary.EditorTools
                 }
             }
 
-            EditorGUILayout.Space(6);
+            EditorGUILayout.Space(4);
 
             VioletCameraSwitcher switcher = FindRigSwitcher();
             if (switcher == null || switcher.cameras == null || switcher.cameras.Length == 0)
             {
-                EditorGUILayout.HelpBox("当前场景还未生成特写相机组，点击上方蓝色按钮即可一键创建 6 个机位。", MessageType.Warning);
+                EditorGUILayout.HelpBox("当前场景还未生成 Violet 特写相机组，点击上方蓝色按钮即可一键创建 6 个机位。", MessageType.Warning);
                 return;
             }
 
             CameraPreset[] presets = BuildPresets();
-            EditorGUILayout.LabelField("已生成的特写机位（点击可实时切 Game 画面或对齐 Scene 视图）", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("已生成的 Violet 特写机位（点击可实时切 Game 画面或对齐 Scene 视图）", EditorStyles.boldLabel);
 
             _scrollPos = EditorGUILayout.BeginScrollView(_scrollPos);
             for (int i = 0; i < switcher.cameras.Length; i++)
@@ -274,7 +232,7 @@ namespace YHLibrary.EditorTools
                     {
                         if (GUILayout.Button("Game 预览", GUILayout.Height(24f)))
                         {
-                            ActivateShowcaseCamera(switcher, i);
+                            ActivateShowcaseCamera(switcher, i, repaintCallback);
                         }
 
                         if (GUILayout.Button("Scene 对齐", GUILayout.Height(24f)))
@@ -297,154 +255,12 @@ namespace YHLibrary.EditorTools
             }
             EditorGUILayout.EndScrollView();
 
-            EditorGUILayout.Space(4);
-            DrawBloomViewAdapterControl();
-            DrawGlobalDofControl();
             EditorGUILayout.HelpBox(
-                "运行（Play）模式快捷键：按键盘 1~6 或 ← / → 切换特写机位，按 H 隐藏/显示左上角提示。",
+                "Play 模式快捷键：按键盘 1~6 或 ← / → 切换 Violet 特写机位，按 H 显隐提示。",
                 MessageType.None);
         }
 
-        private static void DrawBloomViewAdapterControl()
-        {
-            HDRPBloomViewAdapter adapter = UnityEngine.Object.FindFirstObjectByType<HDRPBloomViewAdapter>();
-            using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
-            {
-                if (adapter == null)
-                {
-                    using (new EditorGUILayout.HorizontalScope())
-                    {
-                        EditorGUILayout.LabelField("Scene / Game 辉光区分：未挂载", EditorStyles.miniBoldLabel);
-                        GUI.backgroundColor = new Color(0.55f, 0.88f, 0.72f);
-                        if (GUILayout.Button("一键挂载 4K 适配脚本", GUILayout.Width(150f), GUILayout.Height(22f)))
-                        {
-                            QuickAttachBloomAdapter();
-                        }
-                        GUI.backgroundColor = Color.white;
-                    }
-                    EditorGUILayout.LabelField("挂上后 Scene 保持原版清透柔光不炸白，4K Game 自动补偿光晕半径。", EditorStyles.wordWrappedMiniLabel);
-                    return;
-                }
-
-                using (new EditorGUILayout.HorizontalScope())
-                {
-                    EditorGUI.BeginChangeCheck();
-                    bool enabled = EditorGUILayout.ToggleLeft("Scene / Game 辉光区分（4K Game 自动补偿）", adapter.enableAdapter, EditorStyles.miniBoldLabel);
-                    if (EditorGUI.EndChangeCheck())
-                    {
-                        Undo.RecordObject(adapter, "切换辉光适配开关");
-                        adapter.enableAdapter = enabled;
-                        EditorUtility.SetDirty(adapter);
-                        EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
-                        InternalEditorUtility.RepaintAllViews();
-                    }
-
-                    if (GUILayout.Button("选中", GUILayout.Width(48f), GUILayout.Height(18f)))
-                    {
-                        Selection.activeGameObject = adapter.gameObject;
-                        EditorGUIUtility.PingObject(adapter.gameObject);
-                    }
-                }
-
-                if (adapter.enableAdapter)
-                {
-                    EditorGUI.BeginChangeCheck();
-                    float scatter = EditorGUILayout.Slider(new GUIContent("4K Game 扩散度 (Scatter)", "仅影响高分屏 Game 视图，Scene 视图纹丝不动"), adapter.gameHighResScatter, 0.25f, 0.80f);
-                    float mult = EditorGUILayout.Slider(new GUIContent("4K Game 强度倍率", "1.0 为沿用 Volume 原强度"), adapter.gameIntensityMultiplier, 0.4f, 1.6f);
-                    if (EditorGUI.EndChangeCheck())
-                    {
-                        Undo.RecordObject(adapter, "调整 4K Game 辉光参数");
-                        adapter.gameHighResScatter = scatter;
-                        adapter.gameIntensityMultiplier = mult;
-                        EditorUtility.SetDirty(adapter);
-                        EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
-                        InternalEditorUtility.RepaintAllViews();
-                    }
-                }
-            }
-        }
-
-        private static HDRPBloomViewAdapter EnsureBloomAdapterAttached()
-        {
-            HDRPBloomViewAdapter existing = UnityEngine.Object.FindFirstObjectByType<HDRPBloomViewAdapter>();
-            if (existing != null)
-                return existing;
-
-            GameObject host = null;
-            Volume[] volumes = UnityEngine.Object.FindObjectsByType<Volume>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
-            foreach (Volume vol in volumes)
-            {
-                if (vol != null && vol.isGlobal)
-                {
-                    host = vol.gameObject;
-                    break;
-                }
-            }
-
-            if (host == null)
-                host = GameObject.Find(RigRootName);
-
-            if (host == null)
-            {
-                host = new GameObject("HDRP_BloomViewAdapter");
-                Undo.RegisterCreatedObjectUndo(host, "创建辉光区分节点");
-            }
-
-            HDRPBloomViewAdapter added = Undo.AddComponent<HDRPBloomViewAdapter>(host);
-            EditorUtility.SetDirty(added);
-            EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
-            return added;
-        }
-
-        private static void DrawGlobalDofControl()
-        {
-            Volume[] volumes = UnityEngine.Object.FindObjectsByType<Volume>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
-            DepthOfField dof = null;
-            VolumeProfile profile = null;
-            foreach (Volume vol in volumes)
-            {
-                if (vol != null && vol.isGlobal && vol.sharedProfile != null && vol.sharedProfile.TryGet(out DepthOfField found))
-                {
-                    dof = found;
-                    profile = vol.sharedProfile;
-                    break;
-                }
-            }
-
-            if (dof == null)
-                return;
-
-            bool isDofOn = dof.active && dof.focusMode.value != DepthOfFieldMode.Off;
-            using (new EditorGUILayout.HorizontalScope(EditorStyles.helpBox))
-            {
-                EditorGUILayout.LabelField(
-                    isDofOn ? $"全局景深：开启（{dof.focusMode.value}）" : "全局景深：已关闭（画面锐利清晰）",
-                    EditorStyles.miniLabel);
-
-                if (GUILayout.Button(isDofOn ? "关闭景深" : "开启物理相机景深", GUILayout.Width(130f), GUILayout.Height(20f)))
-                {
-                    Undo.RecordObject(dof, "切换全局景深");
-                    if (isDofOn)
-                    {
-                        dof.active = false;
-                    }
-                    else
-                    {
-                        dof.active = true;
-                        dof.focusMode.overrideState = true;
-                        dof.focusMode.value = DepthOfFieldMode.UsePhysicalCamera;
-                        dof.focusDistanceMode.overrideState = true;
-                        dof.focusDistanceMode.value = FocusDistanceMode.Camera;
-                    }
-                    EditorUtility.SetDirty(dof);
-                    EditorUtility.SetDirty(profile);
-                    AssetDatabase.SaveAssets();
-                    InternalEditorUtility.RepaintAllViews();
-                }
-            }
-        }
-
-        private void GenerateOrResetCameras(bool showDialog)
+        public void GenerateOrResetCameras(bool showDialog, Action repaintCallback)
         {
             AutoBindCharacterIfNeeded();
             if (_characterRoot == null)
@@ -472,6 +288,8 @@ namespace YHLibrary.EditorTools
             {
                 switcher = Undo.AddComponent<VioletCameraSwitcher>(rigRoot);
             }
+            Undo.RecordObject(switcher, "启用 Violet 相机切换器");
+            switcher.enabled = true;
 
             CameraPreset[] presets = BuildPresets();
             Camera[] createdCameras = new Camera[presets.Length];
@@ -500,25 +318,25 @@ namespace YHLibrary.EditorTools
 
             if (_disableConflictingDisplay1Cameras)
             {
-                DisableConflictingDisplay1Cameras(rigRoot.transform);
+                DisableConflictingDisplay1Cameras(rigRoot.transform, switcher);
             }
 
             Undo.RecordObject(switcher, "更新特写相机列表");
             switcher.cameras = createdCameras;
             int keepIndex = Mathf.Clamp(switcher.activeIndex, 0, createdCameras.Length - 1);
-            ActivateShowcaseCamera(switcher, keepIndex);
+            ActivateShowcaseCamera(switcher, keepIndex, repaintCallback);
 
             Undo.CollapseUndoOperations(undoGroup);
             EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
 
             Selection.activeGameObject = createdCameras[keepIndex].gameObject;
             EditorGUIUtility.PingObject(rigRoot);
-            Repaint();
+            repaintCallback?.Invoke();
 
-            Debug.Log($"[VioletCameraRigTool] 已生成/更新 {createdCameras.Length} 个特写相机，位于场景根节点「{RigRootName}」下。");
+            Debug.Log($"[VioletCameraPanel] 已生成/更新 {createdCameras.Length} 个特写相机，位于场景根节点「{RigRootName}」下。");
             if (showDialog)
             {
-                EditorUtility.DisplayDialog("生成完成", $"已在「{RigRootName}」下生成 6 个 Violet 特写相机！", "太棒了");
+                EditorUtility.DisplayDialog("生成完成", $"已在「{RigRootName}」下生成 {createdCameras.Length} 个 Violet 特写相机！", "太棒了");
             }
         }
 
@@ -528,7 +346,6 @@ namespace YHLibrary.EditorTools
             float pitchRad = preset.pitchDeg * Mathf.Deg2Rad;
             float cosPitch = Mathf.Cos(pitchRad);
 
-            // 相机相对目标点的偏移方向（从目标点指向相机）
             Vector3 offsetDirLocal = new Vector3(
                 cosPitch * Mathf.Sin(azRad),
                 Mathf.Sin(pitchRad),
@@ -549,13 +366,9 @@ namespace YHLibrary.EditorTools
         {
             Camera cam = camGo.GetComponent<Camera>();
             if (cam == null)
-            {
                 cam = Undo.AddComponent<Camera>(camGo);
-            }
             else
-            {
                 Undo.RecordObject(cam, "配置物理相机参数");
-            }
 
             cam.orthographic = false;
             cam.usePhysicalProperties = true;
@@ -575,13 +388,9 @@ namespace YHLibrary.EditorTools
 
             HDAdditionalCameraData hdData = camGo.GetComponent<HDAdditionalCameraData>();
             if (hdData == null)
-            {
                 hdData = Undo.AddComponent<HDAdditionalCameraData>(camGo);
-            }
             else
-            {
                 Undo.RecordObject(hdData, "配置 HDRP 相机参数");
-            }
 
             hdData.clearColorMode = HDAdditionalCameraData.ClearColorMode.Sky;
             hdData.clearDepth = true;
@@ -599,7 +408,7 @@ namespace YHLibrary.EditorTools
             return cam;
         }
 
-        private static void DisableConflictingDisplay1Cameras(Transform rigRoot)
+        private static void DisableConflictingDisplay1Cameras(Transform rigRoot, VioletCameraSwitcher activeSwitcher)
         {
             Camera[] allCameras = UnityEngine.Object.FindObjectsByType<Camera>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
             foreach (Camera cam in allCameras)
@@ -614,14 +423,34 @@ namespace YHLibrary.EditorTools
                     EditorUtility.SetDirty(cam);
                 }
             }
+
+            VioletCameraSwitcher[] allSwitchers = UnityEngine.Object.FindObjectsByType<VioletCameraSwitcher>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            foreach (VioletCameraSwitcher sw in allSwitchers)
+            {
+                if (sw == null || sw == activeSwitcher)
+                    continue;
+
+                if (sw.enabled)
+                {
+                    Undo.RecordObject(sw, "切换激活角色相机组");
+                    sw.enabled = false;
+                    EditorUtility.SetDirty(sw);
+                }
+            }
         }
 
-        private void ActivateShowcaseCamera(VioletCameraSwitcher switcher, int index)
+        private void ActivateShowcaseCamera(VioletCameraSwitcher switcher, int index, Action repaintCallback)
         {
             if (switcher == null || switcher.cameras == null)
                 return;
 
+            if (_disableConflictingDisplay1Cameras)
+            {
+                DisableConflictingDisplay1Cameras(switcher.transform, switcher);
+            }
+
             Undo.RecordObject(switcher, "切换特写机位");
+            switcher.enabled = true;
             foreach (Camera cam in switcher.cameras)
             {
                 if (cam != null)
@@ -639,7 +468,7 @@ namespace YHLibrary.EditorTools
             EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
             SceneView.RepaintAll();
             InternalEditorUtility.RepaintAllViews();
-            Repaint();
+            repaintCallback?.Invoke();
         }
 
         private static void AlignSceneViewToCamera(Camera cam)
@@ -654,7 +483,7 @@ namespace YHLibrary.EditorTools
             }
             if (sceneView == null)
             {
-                Debug.LogWarning("[VioletCameraRigTool] 当前未打开 Scene 视图窗口。");
+                Debug.LogWarning("[VioletCameraPanel] 当前未打开 Scene 视图窗口。");
                 return;
             }
 
@@ -677,7 +506,7 @@ namespace YHLibrary.EditorTools
             SceneView sceneView = SceneView.lastActiveSceneView;
             if (sceneView == null || sceneView.camera == null)
             {
-                Debug.LogWarning("[VioletCameraRigTool] 找不到活动的 Scene 视图相机。");
+                Debug.LogWarning("[VioletCameraPanel] 找不到活动的 Scene 视图相机。");
                 return;
             }
 
@@ -685,7 +514,6 @@ namespace YHLibrary.EditorTools
             cam.transform.position = sceneView.camera.transform.position;
             cam.transform.rotation = sceneView.camera.transform.rotation;
 
-            // 同步更新对焦距离：优先计算相机沿视线到角色中心的合理投影距离，避免 sceneView.pivot 飘远导致景深失焦
             float focusDist = Vector3.Distance(sceneView.camera.transform.position, sceneView.pivot);
             if (characterRoot != null)
             {
@@ -704,7 +532,7 @@ namespace YHLibrary.EditorTools
 
             EditorUtility.SetDirty(cam.transform);
             EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
-            Debug.Log($"[VioletCameraRigTool] 已将当前 Scene 视图视角保存回「{cam.name}」（对焦距离 {cam.focusDistance:F2}m）。");
+            Debug.Log($"[VioletCameraPanel] 已将当前 Scene 视图视角保存回「{cam.name}」（对焦距离 {cam.focusDistance:F2}m）。");
         }
 
         private static VioletCameraSwitcher FindRigSwitcher()
@@ -712,11 +540,37 @@ namespace YHLibrary.EditorTools
             GameObject rigRoot = GameObject.Find(RigRootName);
             if (rigRoot != null)
             {
-                VioletCameraSwitcher sw = rigRoot.GetComponent<VioletCameraSwitcher>();
-                if (sw != null)
-                    return sw;
+                return rigRoot.GetComponent<VioletCameraSwitcher>();
             }
-            return UnityEngine.Object.FindFirstObjectByType<VioletCameraSwitcher>();
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// 兼容旧版独立窗口：若编辑器里仍开着旧「Violet 特写相机」窗口，编译后自动切到合并后的双标签工作台并关闭旧窗。
+    /// </summary>
+    public class VioletCameraRigTool : EditorWindow
+    {
+        private bool _migrated;
+
+        private void OnEnable()
+        {
+            if (_migrated) return;
+            _migrated = true;
+            EditorApplication.delayCall += () =>
+            {
+                CharacterShowcaseCameraWorkbench.OpenTab(0);
+                if (this != null) Close();
+            };
+        }
+
+        private void OnGUI()
+        {
+            if (GUILayout.Button("打开合并后的「角色特写相机工作台」", GUILayout.Height(30f)))
+            {
+                CharacterShowcaseCameraWorkbench.OpenTab(0);
+                Close();
+            }
         }
     }
 }

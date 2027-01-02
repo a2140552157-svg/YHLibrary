@@ -123,15 +123,27 @@ float3 EvaluateTransmittanceDirectLight_Precomputed(
         float3 transLutT,
         float strength,
         float distortion,
-        float power)
+        float power,
+        float diffuseSpread)
 {
-    float E = saturate(0.25 + dot(-normal, lightDir));
+    float NoL = dot(normal, lightDir);
+    float E = saturate(0.25 - NoL);
     float3 lutTrans = transLutT * lightColor * transColor * E * thinness * 0.45;
 
     float3 backSum = lightDir + normal * distortion;
     float3 backDir = backSum * rsqrt(max(dot(backSum, backSum), 1e-6));
     float backScatter = pow(saturate(dot(viewDir, -backDir)), max(power, 1.0));
-    float3 viewTrans = transColor * lightColor * thinness * backScatter * strength;
+
+    // Physically based isotropic multiple-scattering diffuse transmission:
+    // Photons passing through thin cartilage/skin scatter many times and exit broadly,
+    // staying visible from 60-90 deg side angles whenever the back side is lit (0 keeps legacy behavior).
+    float backIrradiance = saturate((-NoL + 0.35) / 1.35);
+    float frontSuppress = 1.0 - smoothstep(0.15, 0.75, NoL);
+    float diffuseBack = backIrradiance * frontSuppress;
+
+    float isoWeight = saturate(diffuseSpread);
+    float combinedScatter = backScatter * (1.0 - 0.30 * isoWeight) + diffuseBack * (0.75 * isoWeight);
+    float3 viewTrans = transColor * lightColor * thinness * combinedScatter * strength;
 
     return lutTrans + viewTrans;
 }
@@ -154,7 +166,7 @@ float3 EvaluateTransmittanceDirectLight(
     // Strictly confine translucency to genuinely thin areas (ears, nostrils, eyelids) so cheeks never glow red
     float thinness = pow(saturate(1.0 - thicknessRaw), max(maskPower, 1.0));
     float3 T = texTransLUT.Sample(ss, float2(saturate(thicknessForLut), 0)).rgb;
-    return EvaluateTransmittanceDirectLight_Precomputed(transColor, normal, lightDir, viewDir, lightColor, thinness, T, strength, distortion, power);
+    return EvaluateTransmittanceDirectLight_Precomputed(transColor, normal, lightDir, viewDir, lightColor, thinness, T, strength, distortion, power, 0.0);
 }
 
 float3 EvaluateTransmittanceEnv(

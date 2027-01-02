@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_Scarlet_Hair
+  m_Shader: {fileID: 4800000, guid: f4b82e71c93a4d608e5f1a2b3c4d5e6f, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - HAIR_MULTIPLE_SCATTERING
+  - HAIR_SINGLE_SCATTERING_R
+  - HAIR_SINGLE_SCATTERING_TRT
+  - HAIR_SINGLE_SCATTERING_TT
+  - RECEIVE_DIRECTIONAL_SHADOW
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseColorMap:
+        m_Texture: {fileID: 2800000, guid: be14dd06893e8514cae465ce56d0bb70, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _T_AO:
+        m_Texture: {fileID: 2800000, guid: 486f41a851d40c64fab36f7f47670293, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _T_DetailNormal:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _T_Normal:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _T_Rmom:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _T_Shift:
+        m_Texture: {fileID: 2800000, guid: 922c49c62646e4e4abd85953d263601d, type: 3}
+        m_Scale: {x: 5, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AlphaCutoffShadow: 0.55
+    - _AlphaRemapMax: 1
+    - _AlphaRemapMin: 0
+    - _AlphaSoftness: 0.292
+    - _BacklitStrength: 0.65
+    - _CutOffThreshold: 0.62
+    - _DarkLift: 0.12
+    - _DetailNormalTiling: 1
+    - _DetailVisibleDistance: 5
+    - _EnvDiffuseStrength: 0.75
+    - _EnvReflectionStrength: 0.96
+    - _HairDesaturate: 0.06
+    - _HairMultipleScattering: 1
+    - _HairSingleScatteringR: 1
+    - _HairSingleScatteringTRT: 1
+    - _HairSingleScatteringTT: 1
+    - _LowNormalSmoothness: 0.6
+    - _MultiScatterStrength: 1
+    - _ReceiveDirectionalShadow: 1
+    - _RootDarken: 0.274
+    - _RoughnessMin: 0.42
+    - _S_AO: 0.475
+    - _S_DetailNormal: 1
+    - _S_Metallic: 0
+    - _S_Normal: 0
+    - _S_Opacity: 1.25
+    - _S_Roughness: 0.42
+    - _ShadowFloor: 0.52
+    - _ShiftStrength: 0.2
+    - _SpecularIntensity: 0.43
+    - _StrandAOContrast: 2
+    - _StrandGlintStrength: 1.75
+    - _UseShadowThreshold: 1
+    - _WrapLighting: 0.65
+    m_Colors:
+    - _BaseColor: {r: 0.84, g: 0.76, b: 0.88, a: 1}
+    - _ScatterTint: {r: 0.9, g: 0.82, b: 0.94, a: 1}
+    - _SpecularRColor: {r: 1, g: 0.98, b: 1, a: 1}
+    - _SpecularTRTColor: {r: 0.86, g: 0.74, b: 0.92, a: 1}
+    - _Test: {r: 0, g: 0, b: 0, a: 0}
+    - _UVMappingMask: {r: 1, g: 0, b: 0, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

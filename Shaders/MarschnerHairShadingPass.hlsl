@@ -98,9 +98,11 @@
         float NoV_geom = saturate(dot(normalGeom, V));
         float silhouetteMask = pow(1.0 - NoV_geom, 2.0);
 
-        // Separate shadows: direct specular & TT respect skull occlusion; multi-scattering stays warm & soft
-        float directShadow = lerp(0.06, 1.0, rawShadow);
-        float ttShadow = rawShadow * lerp(0.15, 1.0, silhouetteMask);
+        // Separate shadows: soften harsh 8K self-shadow cut lines across overlapping hair cards
+        // (blonde translucent strands scatter light softly instead of hard brick-wall shadow cutoffs)
+        float smoothSelfShadow = smoothstep(0.0, 1.0, rawShadow);
+        float directShadow = lerp(saturate(_ShadowFloor * 0.72), 1.0, smoothSelfShadow);
+        float ttShadow = lerp(saturate(_ShadowFloor * 0.55), 1.0, smoothSelfShadow) * lerp(0.22, 1.0, silhouetteMask);
 
         float n_prime = 1.19 / CosThetaD + 0.36 * CosThetaD;
 
@@ -206,8 +208,26 @@
         float4 baseSample = SAMPLE_TEXTURE2D(_BaseColorMap, SamplerState_Linear_Repeat, uv);
         float alpha = baseSample.a * _S_Opacity;
 
-        // Soft feathery alpha for wispy strands while keeping dense core strands solid
-        #if defined(HAIR_SOFT_ALPHA)
+        // Alpha handling:
+        // - HAIR_DITHER_CLIP (ZWrite On): Temporal IGN dithered cutout -> 100% exact per-pixel Z-sorting across 200+ overlapping cards!
+        // - HAIR_SOFT_ALPHA (Transparent): Soft alpha blend (kept for thin eyelashes).
+        #if defined(HAIR_DITHER_CLIP)
+            clip(alpha - 0.015);
+            float ditherUpper = max(_CutOffThreshold, 0.15);
+            float coverage = saturate(smoothstep(0.015, ditherUpper, alpha));
+            coverage = pow(coverage, max(_AlphaSoftness, 0.2));
+
+            // Temporal rotation when TAA is active (Game view -> silky smooth blend); static IGN when TAA off (Scene view -> zero flicker)
+            float taaFrame = (_TaaFrameInfo.w > 0.5) ? fmod(_TaaFrameInfo.z, 64.0) : 0.0;
+            float2 ignPos = IN.pos.xy + taaFrame * 5.588238;
+            float dither = frac(52.9829189 * frac(dot(ignPos, float2(0.06711056, 0.00583715))));
+
+            if (coverage < 0.96)
+            {
+                clip(coverage - dither);
+            }
+            float outAlpha = 1.0;
+        #elif defined(HAIR_SOFT_ALPHA)
             clip(alpha - 0.02);
             float coreThreshold = max(_CutOffThreshold, 0.08);
             float outAlpha = saturate(smoothstep(0.02, coreThreshold, alpha));
@@ -221,11 +241,11 @@
         float4 tangentWS_in = float4(normalize(IN.tangentWS.xyz), IN.tangentWS.w);
         float3 bitangentWS_geom = cross(normalWS_in, tangentWS_in.xyz) * tangentWS_in.w;
 
-        // Flip shading normals cleanly for backfaces using HDRP standard front-face macro
+        // Flip geometric normal for backfaces while keeping tangent-space strand relief orientation intact
         float signFace = IS_FRONT_VFACE(isFrontFace, 1.0, -1.0);
-        float3 normalTS = UnpackNormal_K(_T_Normal, SamplerState_Linear_Repeat, uv, _S_Normal);
-        float3 normalWS_high = normalize(tangentWS_in.xyz * normalTS.x + bitangentWS_geom * normalTS.y + normalWS_in * normalTS.z) * signFace;
         float3 normalWS_geom = normalWS_in * signFace;
+        float3 normalTS = UnpackNormal_K(_T_Normal, SamplerState_Linear_Repeat, uv, _S_Normal);
+        float3 normalWS_high = normalize(tangentWS_in.xyz * normalTS.x + bitangentWS_geom * normalTS.y + normalWS_geom * normalTS.z);
 
         float rmomR = SAMPLE_TEXTURE2D(_T_Rmom, SamplerState_Linear_Repeat, uv).r;
         float rmomRoughRaw = saturate(lerp(0.01, 0.99, rmomR * _S_Roughness));
@@ -275,12 +295,13 @@
             #if defined(RECEIVE_DIRECTIONAL_SHADOW)
                 if (lightData.shadowIndex >= 0)
                 {
+                    float3 shadowNormal = normalize(lerp(normalWS_geom, L, 0.30));
                     shadow = GetDirectionalShadowAttenuation(shadowContext,
-                        posSS, IN.posWS, normalWS_geom,
+                        IN.pos.xy, IN.posWS, shadowNormal,
                         lightData.shadowIndex, L);
                 }
             #endif
-            float softShadow = lerp(_ShadowFloor, 1.0, shadow);
+            float softShadow = lerp(_ShadowFloor, 1.0, smoothstep(0.0, 1.0, shadow));
 
             float3 lightCol = lightData.color.rgb * lightData.lightDimmer;
             directLighting += EvaluateMarschnerHairLight(L, V, hairTangent, normalWS_high, normalWS_geom, safeBaseColor, sqrtBaseColor, Shift, hairRough, rmomRoughRaw, shadow, softShadow, ao) * lightCol;

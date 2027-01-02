@@ -443,7 +443,7 @@ Shader "PRC/Violet_TopGem"
                         if (lightData.shadowIndex >= 0)
                         {
                             shadow = GetDirectionalShadowAttenuation(shadowContext,
-                                posSS, IN.posWS, N_geom,
+                                IN.pos.xy, IN.posWS, N_geom,
                                 lightData.shadowIndex, L);
                         }
                     #endif

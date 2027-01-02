@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_Scarlet_Eyebrow
+  m_Shader: {fileID: 4800000, guid: c4f82e19a7d34b659e2108f5a3b7d4c6, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - RECEIVE_DIRECTIONAL_SHADOW
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseColorMap:
+        m_Texture: {fileID: 2800000, guid: 59cab69efddecce48ad9b7def9a944a0, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _T_AO:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _T_Normal:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _T_Rmom:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AlphaFloor: 0.2
+    - _AlphaSoftness: 1.558
+    - _AtlasRows: 1
+    - _BrowRoughness: 0.689
+    - _Density: 1.686
+    - _EnvDiffuseStrength: 1.2
+    - _EnvSheenStrength: 0.033
+    - _PurifyStrength: 0.779
+    - _ReceiveDirectionalShadow: 1
+    - _RootSoften: 1
+    - _S_AO: 0.18
+    - _S_Normal: 0.35
+    - _ScatterWarmth: 0.502
+    - _ShadowFloor: 0.461
+    - _SheenStrength: 0.455
+    - _SkinBlend: 0.28
+    - _WrapLighting: 0.83
+    m_Colors:
+    - _BrowColor: {r: 0.55, g: 0.48, b: 0.6, a: 1}
+    - _RootColor: {r: 0.42, g: 0.35, b: 0.48, a: 1}
+    - _SkinBleedColor: {r: 0.88, g: 0.68, b: 0.6, a: 1}
+    - _TipColor: {r: 0.68, g: 0.62, b: 0.72, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

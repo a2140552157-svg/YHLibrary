@@ -42,6 +42,7 @@
     float _TransmittanceStrength;
     float _TransmittanceDistortion;
     float _TransmittancePower;
+    float _TransmittanceDiffuse;
     float _TransmittanceMaskPower;
     float _TransmittanceEnvStrength;
     float _MinThicknessNormalized;
@@ -132,7 +133,7 @@
                 if (lightData.shadowIndex >= 0)
                 {
                     shadow = GetDirectionalShadowAttenuation(shadowContext,
-                        posSS, IN.posWS, surf.normalWS_geom,
+                        IN.pos.xy, IN.posWS, surf.normalWS_geom,
                         lightData.shadowIndex, L);
                 }
             #endif
@@ -142,7 +143,7 @@
             float3 transmittance_DL = 0;
             if (thinness > 1e-4)
             {
-                transmittance_DL = EvaluateTransmittanceDirectLight_Precomputed(transmittanceColor, normalWS_low, L, V, lightCol, thinness, transLutT, _TransmittanceStrength, _TransmittanceDistortion, _TransmittancePower);
+                transmittance_DL = EvaluateTransmittanceDirectLight_Precomputed(transmittanceColor, normalWS_low, L, V, lightCol, thinness, transLutT, _TransmittanceStrength, _TransmittanceDistortion, _TransmittancePower, _TransmittanceDiffuse);
             }
             float3 fuzz_DL = EvaluateSkinPeachFuzz(normalWS_low, V, L, lightCol, _FuzzColor.rgb, _FuzzStrength, shadow);
 
@@ -177,7 +178,7 @@
                 float3 transmittance_P = 0;
                 if (thinness > 1e-4)
                 {
-                    transmittance_P = EvaluateTransmittanceDirectLight_Precomputed(transmittanceColor, normalWS_low, L, V, lightCol, thinness, transLutT, _TransmittanceStrength * 0.6, _TransmittanceDistortion, _TransmittancePower);
+                    transmittance_P = EvaluateTransmittanceDirectLight_Precomputed(transmittanceColor, normalWS_low, L, V, lightCol, thinness, transLutT, _TransmittanceStrength * 0.6, _TransmittanceDistortion, _TransmittancePower, _TransmittanceDiffuse);
                 }
                 float3 fuzz_P = EvaluateSkinPeachFuzz(normalWS_low, V, L, lightCol, _FuzzColor.rgb, _FuzzStrength, 1.0);
 

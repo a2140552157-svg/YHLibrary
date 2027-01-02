@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: M_Violet_Hair_Marschner
-  m_Shader: {fileID: 4800000, guid: e5e9663939b6fc744b45f1b9f7ff1990, type: 3}
+  m_Shader: {fileID: 4800000, guid: f4b82e71c93a4d608e5f1a2b3c4d5e6f, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
@@ -57,9 +57,9 @@ Material:
     - _AlphaCutoffShadow: 0.68
     - _AlphaRemapMax: 1
     - _AlphaRemapMin: 0
-    - _AlphaSoftness: 2.5
+    - _AlphaSoftness: 0.85
     - _BacklitStrength: 0.65
-    - _CutOffThreshold: 0.235
+    - _CutOffThreshold: 0.72
     - _DarkLift: 0.12
     - _DetailNormalTiling: 1
     - _DetailVisibleDistance: 5
@@ -73,15 +73,15 @@ Material:
     - _LowNormalSmoothness: 0.6
     - _MultiScatterStrength: 1
     - _ReceiveDirectionalShadow: 1
-    - _RootDarken: 0.28
+    - _RootDarken: 0.18
     - _RoughnessMin: 0.6
     - _S_AO: 1
     - _S_DetailNormal: 1
     - _S_Metallic: 0
     - _S_Normal: 2
-    - _S_Opacity: 1.5
+    - _S_Opacity: 1.1
     - _S_Roughness: 0.45
-    - _ShadowFloor: 0.32
+    - _ShadowFloor: 0.52
     - _ShiftStrength: 0.155
     - _SpecularIntensity: 1
     - _StrandAOContrast: 3.2
